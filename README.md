@@ -4,7 +4,7 @@
   This is a code bundle for User Dashboard. The original project is available at https://www.figma.com/design/8Vc6fMOLSCefI9VqwanpNd/User-Dashboard. 
     
   _Figma was used for the prototype. Some modifications, functionalities, and Firebase integration have been added seperately._  
-  _This is the group project version, which will not be updated. The updated version is on this account: [@ed-tq](https://github.com/ed-tq)._
+  _This is the updated version._
 
   ## Running the code
 
