@@ -1920,50 +1920,64 @@ Accept partner requests to unlock exclusive rewards. Your data, your choice, you
 </div>
 
     {/* Summary Dashboard */}
-    <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-      <Card className="mb-6 border-[#2563EB]/20 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl shadow-sm">
-        <CardContent className="p-6">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 md:gap-8">
-            <div className="flex items-center gap-3">
-              <Building2 className="w-5 h-5 text-[#2563EB]" />
-              <div>
-                <span className="text-sm text-muted-foreground block">Active Partners</span>
-                <span className="text-2xl">
-                  <span className="text-[#2563EB]">{connectedPartnersCount}</span>
-                  <span className="text-muted-foreground"> / {totalPartners}</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="hidden md:block w-px h-12 bg-gray-300"></div>
-
-            <div className="flex items-center gap-3">
-              <Gift className="w-5 h-5 text-green-600" />
-              <div>
-                <span className="text-sm text-muted-foreground block">Rewards Unlocked</span>
-                <span className="text-2xl">
-                  <span className="text-green-600">{totalRewardsAvailable}</span>
-                  <span className="text-muted-foreground"> / {totalPartners}</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="hidden md:block w-px h-12 bg-gray-300"></div>
-
-            <div className="flex items-center gap-3">
-              <Upload className="w-5 h-5 text-purple-600" />
-              <div>
-                <span className="text-sm text-muted-foreground block">Datasets Uploaded</span>
-                <span className="text-2xl">
-                  <span className="text-purple-600">{uploadedDatasetsCount}</span>
-                  <span className="text-muted-foreground"> / {totalCategories}</span>
-                </span>
-              </div>
-            </div>
+    const StatCard = ({ icon: Icon, label, value, total, color }) => (
+  <motion.div
+    initial={{ opacity: 0, y: -10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.3 }}
+  >
+    <Card className="border-[#2563EB]/20 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl shadow-sm">
+      <CardContent className="p-6">
+        <div className="flex items-center gap-3">
+          <Icon className={`w-6 h-6 ${color}`} />
+          <div>
+            <span className="text-sm text-muted-foreground block">{label}</span>
+            <span className="text-2xl font-medium">
+              <span className={color}>{value}</span>
+              {total !== undefined && (
+                <span className="text-muted-foreground"> / {total}</span>
+              )}
+            </span>
           </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+        </div>
+      </CardContent>
+    </Card>
+  </motion.div>
+)
+
+export default function DashboardStats({
+  connectedPartnersCount,
+  totalPartners,
+  totalRewardsAvailable,
+  uploadedDatasetsCount,
+}) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <StatCard
+        icon={Building2}
+        label="Active Partners"
+        value={connectedPartnersCount}
+        total={totalPartners}
+        color="text-[#2563EB]"
+      />
+
+      <StatCard
+        icon={Gift}
+        label="Rewards Unlocked"
+        value={totalRewardsAvailable}
+        total={totalPartners}
+        color="text-green-600"
+      />
+
+      <StatCard
+        icon={Upload}
+        label="Datasets Uploaded"
+        value={uploadedDatasetsCount}
+        color="text-purple-600"
+      />
+    </div>
+  )
+}
 
     {/* Main Tabs */}
     <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as 'upload' | 'partners' | 'rewards')} className="mb-8">
