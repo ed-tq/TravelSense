@@ -6,9 +6,4 @@
   _Figma was used for the prototype. Some modifications, functionalities, and Firebase integration have been added seperately._  
   _This version is currently in development._
 
-  ## Running the code
-
-  Run `npm i` to install the dependencies.
-
-  Run `npm run dev` to start the development server.
   
